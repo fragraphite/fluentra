@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="FLUENTRA — Where Every Thread Tells a Story. Discover handwoven luxury rugs, Persian heirlooms, minimalist weaves, and modern carpets crafted for timeless interiors."
+  />
+  <meta
+    name="keywords"
+    content="FLUENTRA, luxury rugs, carpets, Persian rugs, handmade rugs, modern rugs, interior decor, woven carpets"
+  />
+  <title>FLUENTRA — Where Every Thread Tells a Story | Luxury Rugs &amp; Carpets</title>
+
+  <!-- Custom Favicon (uses fluentra-logo.png with graceful inline SVG fallback) -->
+  <link id="site-favicon" rel="icon" type="image/png" href="fluentra-logo.png" />
+
+  <!-- Editorial Serif & Modern Sans-Serif Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN for responsive layout scaffolding -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- =====================================================================
+       STYLE.CSS STRUCTURE — DESIGN TOKENS, LAYOUT & INTERACTIVE COMPONENTS
+       ===================================================================== -->
+  <style>
+    :root {
+      --bg-ivory: #F8F5EF;
+      --bg-ivory-alt: #F1ECE2;
+      --sage-green: #82947A;
+      --sage-soft: #DCE3D8;
+      --forest-green: #263D32;
+      --forest-dark: #1A2B23;
+      --terracotta: #C97855;
+      --terracotta-hover: #B26240;
+      --charcoal: #252525;
+      --charcoal-muted: #5A5E5A;
+      --pure-white: #FFFFFF;
+      --border-soft: rgba(38, 61, 50, 0.12);
+      --border-strong: rgba(38, 61, 50, 0.24);
+
+      --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+
+      --shadow-sm: 0 4px 16px rgba(38, 61, 50, 0.05);
+      --shadow-md: 0 12px 32px rgba(38, 61, 50, 0.09);
+      --shadow-lg: 0 24px 56px rgba(26, 43, 35, 0.18);
+
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-base: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-slow: 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-ivory);
+      color: var(--charcoal);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+      font-family: var(--font-serif);
+      color: var(--forest-green);
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    /* Subtle woven textile dot grain */
+    .woven-texture {
+      background-image:
+        radial-gradient(rgba(130, 148, 122, 0.09) 1px, transparent 0),
+        radial-gradient(rgba(201, 120, 85, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* Entrance animations */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--transition-slow), transform var(--transition-slow);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Button shimmer effect */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
+    }
+    .btn-shimmer:hover::after {
+      transform: translateX(240%);
+    }
+
+    /* Range input styling */
+    input[type="range"].fluentra-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--sage-soft);
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].fluentra-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      border: 3px solid var(--pure-white);
+      box-shadow: 0 2px 8px rgba(38, 61, 50, 0.25);
+      cursor: pointer;
+      transition: transform var(--transition-fast);
+    }
+    input[type="range"].fluentra-range::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+    }
+
+    /* Product & category card elevation */
+    .product-card {
+      background: var(--pure-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(130, 148, 122, 0.45);
+    }
+    .product-card .product-img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.06);
+    }
+
+    .category-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .category-card img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .category-card:hover img {
+      transform: scale(1.08);
+    }
+    .category-scrim {
+      background: linear-gradient(180deg, rgba(26, 43, 35, 0.06) 30%, rgba(26, 43, 35, 0.84) 100%);
+    }
+
+    /* Logo image & fallback state */
+    .brand-logo-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .brand-logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--bg-ivory);
+    }
+    .is-logo-missing .brand-logo-img {
+      display: none;
+    }
+    .is-logo-missing .brand-logo-fallback {
+      display: flex;
+    }
+
+    /* Backdrop, Slide Drawers & Center Modals */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 32, 26, 0.56);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-base);
+    }
+    .overlay-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .slide-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-ivory);
+      z-index: 70;
+      box-shadow: -12px 0 40px rgba(20, 32, 26, 0.18);
+      transform: translateX(100%);
+      transition: transform var(--transition-base);
+      display: flex;
+      flex-direction: column;
+    }
+    .slide-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .center-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-base);
+    }
+    .center-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .center-modal-panel {
+      width: 100%;
+      max-width: 960px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-ivory);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-soft);
+      transform: scale(0.96) translateY(10px);
+      transition: transform var(--transition-base);
+    }
+    .center-modal.is-open .center-modal-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+      width: calc(100% - 2rem);
+      max-width: 420px;
+    }
+    .toast-item {
+      background: var(--forest-dark);
+      color: var(--bg-ivory);
+      padding: 0.85rem 1.2rem;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--terracotta);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.9rem;
+      pointer-events: auto;
+      animation: toastIn 0.28s ease forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="selection:bg-[#C97855]/20 selection:text-[#263D32]">
+
+  <!-- =====================================================================
+       1. PROMOTIONAL ANNOUNCEMENT BAR & STICKY NAVIGATION BAR
+       ===================================================================== -->
+  <div id="top-of-page" class="bg-[#263D32] text-[#F8F5EF] text-xs sm:text-sm py-2 px-4 text-center relative z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 sm:gap-4">
+      <span class="inline-block w-2 h-2 rounded-full bg-[#C97855] shrink-0"></span>
+      <p class="truncate font-medium tracking-wide">
+        Complimentary Insured Delivery on Orders Over $250 &nbsp;|&nbsp;
+        <span class="text-[#E6B89C] font-semibold">Up to 25% Off Signature Handwoven Weaves</span>
+      </p>
+      <button type="button" onclick="openCheckoutModal()" class="hidden md:inline-flex items-center text-xs underline underline-offset-4 text-[#DCE3D8] hover:text-white transition">
+        Demo Checkout Notice
+      </button>
+    </div>
+  </div>
+
+  <header id="main-header" class="sticky top-0 z-40 bg-[#F8F5EF]/95 backdrop-blur-md border-b border-[#263D32]/10 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Mobile Hamburger Button -->
+        <div class="flex items-center lg:hidden">
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            class="p-2.5 rounded-xl text-[#263D32] hover:bg-[#263D32]/10 transition"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- FLUENTRA Brand Logo (fluentra-logo.png with clean fallback) -->
+        <a href="#hero" class="flex items-center gap-3 group shrink-0" aria-label="FLUENTRA Home">
+          <span id="header-logo-frame" class="relative flex items-center justify-center w-12 h-12 rounded-2xl bg-[#263D32] shadow-sm group-hover:scale-105 transition-transform duration-300 overflow-hidden border border-[#263D32]/15">
+            <img
+              id="header-logo-img"
+              src="fluentra-logo.png"
+              alt="FLUENTRA logo"
+              class="brand-logo-img"
+              onerror="handleBrandLogoError('header-logo-frame')"
+            />
+            <span class="brand-logo-fallback text-2xl tracking-tight" aria-hidden="true">F</span>
+          </span>
+
+          <div class="flex flex-col">
+            <span class="font-editorial text-2xl sm:text-[26px] font-bold tracking-[0.14em] text-[#263D32] leading-none">
+              FLUENTRA
+            </span>
+            <span class="text-[10px] sm:text-[11px] italic font-editorial text-[#82947A] tracking-wider mt-0.5">
+              Where Every Thread Tells a Story.
+            </span>
+          </div>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#252525]" aria-label="Main Navigation">
+          <a href="#hero" class="hover:text-[#C97855] transition py-2">Home</a>
+          <a href="#shop-section" onclick="resetShopFiltersAndScroll()" class="hover:text-[#C97855] transition py-2">Shop</a>
+          <a href="#categories-section" class="hover:text-[#C97855] transition py-2">Collections</a>
+          <a href="#shop-section" onclick="filterByTag('New Arrival')" class="hover:text-[#C97855] transition py-2">New Arrivals</a>
+          <a href="#about-section" class="hover:text-[#C97855] transition py-2">About Us</a>
+          <a href="#contact-section" class="hover:text-[#C97855] transition py-2">Contact</a>
+        </nav>
+
+        <!-- Right Actions: Search, Wishlist, Shopping Cart, Account -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <button
+            id="open-search-btn"
+            type="button"
+            aria-label="Search rugs"
+            class="p-2.5 rounded-full text-[#263D32] hover:bg-[#263D32]/10 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+            </svg>
+          </button>
+
+          <button
+            id="open-wishlist-btn"
+            type="button"
+            aria-label="Open Wishlist"
+            class="relative p-2.5 rounded-full text-[#263D32] hover:bg-[#263D32]/10 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            <span id="wishlist-badge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#82947A] text-white text-[11px] font-semibold flex items-center justify-center">
+              0
+            </span>
+          </button>
+
+          <button
+            id="open-cart-btn"
+            type="button"
+            aria-label="Open Shopping Cart"
+            class="relative p-2.5 rounded-full text-[#263D32] hover:bg-[#263D32]/10 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span id="cart-badge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C97855] text-white text-[11px] font-semibold flex items-center justify-center">
+              0
+            </span>
+          </button>
+
+          <button
+            id="open-account-btn"
+            type="button"
+            aria-label="Account & Session Preferences"
+            class="p-2.5 rounded-full text-[#263D32] hover:bg-[#263D32]/10 transition"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-nav-panel" class="lg:hidden hidden bg-[#F8F5EF] border-t border-[#263D32]/10 px-4 py-5 space-y-2">
+      <a href="#hero" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-medium text-[#263D32] hover:bg-[#263D32]/5">Home</a>
+      <a href="#shop-section" onclick="closeMobileMenu(); resetShopFiltersAndScroll();" class="block px-4 py-2.5 rounded-xl font-medium text-[#263D32] hover:bg-[#263D32]/5">Shop</a>
+      <a href="#categories-section" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-medium text-[#263D32] hover:bg-[#263D32]/5">Collections</a>
+      <a href="#shop-section" onclick="closeMobileMenu(); filterByTag('New Arrival');" class="block px-4 py-2.5 rounded-xl font-medium text-[#263D32] hover:bg-[#263D32]/5">New Arrivals</a>
+      <a href="#about-section" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-medium text-[#263D32] hover:bg-[#263D32]/5">About Us</a>
+      <a href="#contact-section" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl font-medium text-[#263D32] hover:bg-[#263D32]/5">Contact</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION
+       ===================================================================== -->
+  <section id="hero" class="relative min-h-[82vh] sm:min-h-[88vh] flex items-center overflow-hidden bg-[#1A2B23]">
+    <img
+      src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1920&q=85"
+      alt="Sunlit living room styled with an elegant textured woven rug"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-80 scale-105"
+      onerror="this.src='https://placehold.co/1920x1080/263D32/F8F5EF?text=FLUENTRA+Living+Room+Rugs';"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#1A2B23]/90 via-[#1A2B23]/65 to-[#1A2B23]/25"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
+      <div class="max-w-2xl space-y-6 reveal-on-scroll is-visible">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#F8F5EF]/15 backdrop-blur-sm border border-[#F8F5EF]/25 text-[#F8F5EF] text-xs sm:text-sm tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-[#C97855]"></span>
+          <span>FLUENTRA — Where Every Thread Tells a Story.</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-[68px] font-bold text-[#F8F5EF] leading-[1.06]">
+          Transform Your Space, One Rug at a Time.
+        </h1>
+
+        <p class="text-base sm:text-lg lg:text-xl text-[#F8F5EF]/90 font-normal max-w-xl leading-relaxed">
+          Discover thoughtfully crafted rugs that bring warmth, personality and timeless elegance to your home.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a
+            href="#shop-section"
+            onclick="resetShopFiltersAndScroll()"
+            class="btn-shimmer inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#C97855] hover:bg-[#B26240] text-white font-semibold text-sm sm:text-base shadow-lg transition"
+          >
+            <span>Explore Collection</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+
+          <a
+            href="#shop-section"
+            onclick="filterByBestsellers()"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#F8F5EF] hover:bg-white text-[#263D32] font-semibold text-sm sm:text-base shadow-md transition"
+          >
+            <span>Shop Bestsellers</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. SHOP BY CATEGORY (8 CATEGORIES)
+       ===================================================================== -->
+  <section id="categories-section" class="py-16 sm:py-24 woven-texture">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-on-scroll">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C97855]">Curated Silhouettes</span>
+          <h2 class="text-3xl sm:text-5xl font-bold mt-2">Shop by Category</h2>
+        </div>
+        <p class="text-[#5A5E5A] max-w-md text-sm sm:text-base">
+          Click any category card below to filter our rugs by weave style, silhouette, or room character.
+        </p>
+      </div>
+
+      <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal-on-scroll">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. SEARCH, FILTER SIDEBAR, SORT & FEATURED PRODUCT GRID
+       ===================================================================== -->
+  <section id="shop-section" class="py-16 sm:py-24 bg-[#F1ECE2]/70 border-y border-[#263D32]/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-on-scroll">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#82947A]">Featured Collection</span>
+          <h2 class="text-3xl sm:text-5xl font-bold mt-2">Signature Rugs &amp; Carpets</h2>
+          <p id="active-filter-summary" class="text-sm text-[#5A5E5A] mt-2">
+            Showing all signature weaves crafted for warmth, tactile comfort, and timeless rooms.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 sm:w-64">
+            <input
+              id="shop-search-input"
+              type="search"
+              placeholder="Search by rug name..."
+              aria-label="Search rugs by name"
+              class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-[#263D32]/15 text-sm text-[#252525] placeholder-[#7A7E7A] focus:border-[#C97855] outline-none transition"
+            />
+            <svg class="w-4 h-4 text-[#82947A] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+            </svg>
+          </div>
+
+          <select
+            id="sort-select"
+            aria-label="Sort rugs"
+            class="px-4 py-2.5 rounded-full bg-white border border-[#263D32]/15 text-sm font-medium text-[#263D32] focus:border-[#C97855] outline-none cursor-pointer"
+          >
+            <option value="popularity">Sort: Popularity</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Customer Rating</option>
+          </select>
+
+          <button
+            id="reset-filters-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-full bg-white hover:bg-[#263D32] text-[#263D32] hover:text-white border border-[#263D32]/15 text-sm font-medium transition"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Filter Sidebar -->
+        <aside class="lg:col-span-3 bg-white rounded-2xl p-6 border border-[#263D32]/10 shadow-sm space-y-7 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between border-b border-[#263D32]/10 pb-3">
+            <h3 class="font-editorial text-2xl font-bold">Filter Rugs</h3>
+            <span id="result-count-pill" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#DCE3D8] text-[#263D32]">
+              10 items
+            </span>
+          </div>
+
+          <!-- Category Filter -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#263D32] mb-3">Category</label>
+            <div id="sidebar-category-list" class="space-y-1.5 max-h-60 overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Price Range Filter -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="max-price-range" class="text-xs font-bold uppercase tracking-wider text-[#263D32]">Max Price</label>
+              <span id="max-price-label" class="text-sm font-bold text-[#C97855]">$2,500</span>
+            </div>
+            <input
+              id="max-price-range"
+              type="range"
+              min="250"
+              max="2500"
+              step="50"
+              value="2500"
+              class="fluentra-range"
+            />
+            <div class="flex justify-between text-[11px] text-[#7A7E7A] mt-1">
+              <span>$250</span>
+              <span>$1,375</span>
+              <span>$2,500</span>
+            </div>
+          </div>
+
+          <!-- Minimum Rating Filter -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#263D32] mb-3">Minimum Rating</label>
+            <div class="space-y-2">
+              <button type="button" data-rating="0" class="rating-filter-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium bg-[#263D32] text-white transition">
+                All Ratings
+              </button>
+              <button type="button" data-rating="4.8" class="rating-filter-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium bg-[#F8F5EF] hover:bg-[#DCE3D8]/60 text-[#252525] transition">
+                4.8 ★ &amp; above
+              </button>
+              <button type="button" data-rating="4.5" class="rating-filter-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium bg-[#F8F5EF] hover:bg-[#DCE3D8]/60 text-[#252525] transition">
+                4.5 ★ &amp; above
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <div class="lg:col-span-9">
+          <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+          </div>
+
+          <div id="empty-products-state" class="hidden text-center py-16 px-6 bg-white rounded-2xl border border-[#263D32]/10">
+            <h3 class="font-editorial text-2xl font-bold mb-2">No matching rugs found</h3>
+            <p class="text-sm text-[#5A5E5A] max-w-md mx-auto mb-6">
+              Try adjusting your price slider, rating filter, or search term to view available weaves.
+            </p>
+            <button type="button" onclick="resetAllFilters()" class="px-6 py-2.5 rounded-full bg-[#263D32] text-white text-sm font-semibold hover:bg-[#1A2B23] transition">
+              Show All Rugs
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. ABOUT US SECTION
+       ===================================================================== -->
+  <section id="about-section" class="py-16 sm:py-24 woven-texture">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 relative reveal-on-scroll">
+          <div class="grid grid-cols-12 gap-4 items-center">
+            <div class="col-span-7 rounded-2xl overflow-hidden shadow-lg border border-[#263D32]/10">
+              <img
+                src="https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=900&q=80"
+                alt="Handcrafted rug grounding a calm living space"
+                class="w-full h-80 sm:h-96 object-cover"
+                onerror="this.src='https://placehold.co/600x800/82947A/FFFFFF?text=FLUENTRA+Craftsmanship';"
+              />
+            </div>
+            <div class="col-span-5 space-y-4">
+              <div class="rounded-2xl overflow-hidden shadow-md border border-[#263D32]/10">
+                <img
+                  src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=700&q=80"
+                  alt="Warm terracotta and neutral interior styling with woven rug"
+                  class="w-full h-44 sm:h-52 object-cover"
+                  onerror="this.src='https://placehold.co/500x400/C97855/FFFFFF?text=Warm+Weaves';"
+                />
+              </div>
+              <div class="p-5 rounded-2xl bg-[#263D32] text-[#F8F5EF] shadow-md">
+                <p class="font-editorial text-3xl font-bold text-[#E6B89C]">100%</p>
+                <p class="text-xs text-[#DCE3D8] leading-snug mt-1">
+                  Artisan attention to yarn loft, knot density, and finish.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6 reveal-on-scroll">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C97855]">About Us</span>
+            <h2 class="text-3xl sm:text-5xl font-bold mt-2">Where Every Thread Tells a Story.</h2>
+          </div>
+
+          <blockquote class="p-5 rounded-2xl bg-white border-l-4 border-[#C97855] shadow-sm font-editorial italic text-xl sm:text-2xl text-[#263D32] leading-relaxed">
+            “At FLUENTRA, we believe a beautiful space begins from the ground up. Our collection celebrates craftsmanship, creativity and comfort, bringing together timeless designs and contemporary aesthetics. Every rug is an opportunity to transform an ordinary room into something extraordinary.”
+          </blockquote>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-5 rounded-2xl bg-white border border-[#263D32]/10">
+              <h3 class="font-editorial text-xl font-bold text-[#263D32] mb-1.5">Our Philosophy</h3>
+              <p class="text-sm text-[#5A5E5A]">
+                We see floors as the quiet foundation of interior architecture—uniting organic textures, balanced tones, and enduring comfort.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-[#263D32]/10">
+              <h3 class="font-editorial text-xl font-bold text-[#263D32] mb-1.5">Quality Commitment</h3>
+              <p class="text-sm text-[#5A5E5A]">
+                Every rug is selected for resilient yarns, crisp edge finishing, and dependable tactile warmth across living spaces.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. WHY CHOOSE US
+       ===================================================================== -->
+  <section id="why-us-section" class="py-16 sm:py-24 bg-[#263D32] text-[#F8F5EF]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#E6B89C]">The FLUENTRA Promise</span>
+        <h2 class="text-3xl sm:text-5xl font-bold text-white mt-2">Why Choose Us</h2>
+      </div>
+
+      <div id="why-choose-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal-on-scroll">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. CUSTOMER REVIEWS (LABELED SAMPLE DEMONSTRATION TESTIMONIALS)
+       ===================================================================== -->
+  <section id="reviews-section" class="py-16 sm:py-24 bg-[#F1ECE2]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-on-scroll">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C97855]">Customer Reviews</span>
+          <h2 class="text-3xl sm:text-5xl font-bold mt-2">Stories From Thoughtful Homes</h2>
+        </div>
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#263D32]/15 text-xs font-medium text-[#5A5E5A]">
+          <span class="w-2 h-2 rounded-full bg-[#82947A]"></span>
+          Sample demonstration reviews
+        </span>
+      </div>
+
+      <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-on-scroll">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. NEWSLETTER SUBSCRIPTION & CONTACT SECTION
+       ===================================================================== -->
+  <section id="newsletter-section" class="py-16 sm:py-20 bg-[#82947A]/20 border-y border-[#263D32]/10">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal-on-scroll">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#263D32]">Newsletter</span>
+      <h2 class="text-3xl sm:text-5xl font-bold mt-2">A Little Inspiration for Your Space.</h2>
+      <p class="text-[#252525]/80 text-sm sm:text-base max-w-xl mx-auto mt-3">
+        Subscribe to discover new collections, exclusive offers and interior inspiration.
+      </p>
+
+      <form id="newsletter-form" class="mt-8 max-w-lg mx-auto" novalidate>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="newsletter-email"
+            type="email"
+            required
+            placeholder="Enter your email address"
+            aria-label="Newsletter email address"
+            class="flex-1 px-5 py-3.5 rounded-full bg-white border border-[#263D32]/20 text-sm text-[#252525] placeholder-[#7A7E7A] focus:border-[#C97855] outline-none"
+          />
+          <button
+            type="submit"
+            class="btn-shimmer px-7 py-3.5 rounded-full bg-[#263D32] hover:bg-[#1A2B23] text-white font-semibold text-sm transition shrink-0"
+          >
+            Subscribe
+          </button>
+        </div>
+        <p id="newsletter-feedback" class="text-xs sm:text-sm mt-3 min-h-[1.25rem] font-medium"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact-section" class="py-16 sm:py-24 woven-texture">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal-on-scroll">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C97855]">Contact</span>
+          <h2 class="text-3xl sm:text-5xl font-bold">Tailored Sizing &amp; Styling Support</h2>
+          <p class="text-sm sm:text-base text-[#5A5E5A]">
+            Questions about room dimensions, wool care, or pairing terracotta and sage tones? Send a message below.
+          </p>
+          <div class="p-4 rounded-2xl bg-white border border-[#263D32]/10 text-sm space-y-1 text-[#263D32]">
+            <p><strong>Email:</strong> concierge@fluentra-rugs.example</p>
+            <p><strong>Phone:</strong> +1 (800) 555-0194</p>
+            <p><strong>Address:</strong> 740 Heritage Loom Ave, Suite 3B</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-[#263D32]/10 shadow-sm">
+          <form id="contact-form" class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-[#263D32] mb-1.5">Name *</label>
+                <input id="contact-name" type="text" required placeholder="Claire Bennett" class="w-full px-4 py-3 rounded-xl bg-[#F8F5EF] border border-[#263D32]/15 text-sm outline-none focus:border-[#C97855]" />
+              </div>
+              <div>
+                <label for="contact-email" class="block text-xs font-bold uppercase tracking-wider text-[#263D32] mb-1.5">Email *</label>
+                <input id="contact-email" type="email" required placeholder="claire@example.com" class="w-full px-4 py-3 rounded-xl bg-[#F8F5EF] border border-[#263D32]/15 text-sm outline-none focus:border-[#C97855]" />
+              </div>
+            </div>
+            <div>
+              <label for="contact-message" class="block text-xs font-bold uppercase tracking-wider text-[#263D32] mb-1.5">Message *</label>
+              <textarea id="contact-message" rows="4" required placeholder="Share your room dimensions or rug questions..." class="w-full px-4 py-3 rounded-xl bg-[#F8F5EF] border border-[#263D32]/15 text-sm outline-none focus:border-[#C97855]"></textarea>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <button type="submit" class="btn-shimmer px-7 py-3 rounded-full bg-[#C97855] hover:bg-[#B26240] text-white font-semibold text-sm transition">
+                Send Message
+              </button>
+              <p id="contact-feedback" class="text-xs sm:text-sm font-medium text-[#263D32]"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       9. FOOTER WITH BACK-TO-TOP BUTTON
+       ===================================================================== -->
+  <footer class="bg-[#1A2B23] text-[#F8F5EF] pt-16 pb-10 border-t border-[#82947A]/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#F8F5EF]/10">
+
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <span id="footer-logo-frame" class="w-16 h-12 rounded-xl bg-[#263D32] border border-[#F8F5EF]/15 flex items-center justify-center overflow-hidden shrink-0">
+              <img
+                id="footer-logo-img"
+                src="fluentra-logo-full.png"
+                alt="FLUENTRA full logo"
+                class="brand-logo-img"
+                onerror="handleBrandLogoError('footer-logo-frame')"
+              />
+              <span class="brand-logo-fallback text-sm tracking-widest" aria-hidden="true">FLUENTRA</span>
+            </span>
+            <div>
+              <p class="font-editorial text-2xl font-bold tracking-[0.14em] text-white leading-none">FLUENTRA</p>
+              <p class="text-xs italic font-editorial text-[#E6B89C] mt-0.5">Where Every Thread Tells a Story.</p>
+            </div>
+          </div>
+          <p class="text-sm text-[#DCE3D8]/85 leading-relaxed">
+            Handwoven carpets, Persian heirlooms, and contemporary rugs designed to bring enduring warmth and poise to your home.
+          </p>
+          <p class="text-xs text-[#DCE3D8]/70 bg-[#263D32]/70 p-3 rounded-xl border border-[#F8F5EF]/10">
+            <strong>Demonstration Notice:</strong> Catalog items and checkout flows are simulated demonstrations—not real transactions.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="font-editorial text-xl font-bold text-white">Quick Links</h3>
+          <ul class="space-y-2 text-sm text-[#DCE3D8]">
+            <li><a href="#hero" class="hover:text-[#E6B89C] transition">Home</a></li>
+            <li><a href="#shop-section" onclick="resetShopFiltersAndScroll()" class="hover:text-[#E6B89C] transition">Shop</a></li>
+            <li><a href="#about-section" class="hover:text-[#E6B89C] transition">About Us</a></li>
+            <li><a href="#contact-section" class="hover:text-[#E6B89C] transition">Contact</a></li>
+            <li><button type="button" onclick="openInfoModal('faq')" class="hover:text-[#E6B89C] transition text-left">FAQ</button></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="font-editorial text-xl font-bold text-white">Customer Support</h3>
+          <ul class="space-y-2 text-sm text-[#DCE3D8]">
+            <li><button type="button" onclick="openInfoModal('shipping')" class="hover:text-[#E6B89C] transition text-left">Shipping Information</button></li>
+            <li><button type="button" onclick="openInfoModal('returns')" class="hover:text-[#E6B89C] transition text-left">Return Policy</button></li>
+            <li><button type="button" onclick="openInfoModal('privacy')" class="hover:text-[#E6B89C] transition text-left">Privacy Policy</button></li>
+            <li><button type="button" onclick="openInfoModal('terms')" class="hover:text-[#E6B89C] transition text-left">Terms and Conditions</button></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="font-editorial text-xl font-bold text-white">Contact &amp; Social</h3>
+          <div class="text-sm text-[#DCE3D8] space-y-1">
+            <p>Email: <span class="text-white">hello@fluentra-rugs.example</span></p>
+            <p>Phone: <span class="text-white">+1 (800) 555-0194</span></p>
+            <p>Address: <span class="text-white">740 Heritage Loom Ave, New York, NY</span></p>
+          </div>
+          <div class="pt-2 flex flex-wrap items-center gap-2">
+            <a href="#newsletter-section" class="px-3 py-1.5 rounded-full bg-[#263D32] hover:bg-[#C97855] text-xs font-medium text-white transition">Instagram</a>
+            <a href="#newsletter-section" class="px-3 py-1.5 rounded-full bg-[#263D32] hover:bg-[#C97855] text-xs font-medium text-white transition">Facebook</a>
+            <a href="#newsletter-section" class="px-3 py-1.5 rounded-full bg-[#263D32] hover:bg-[#C97855] text-xs font-medium text-white transition">Pinterest</a>
+            <a href="#newsletter-section" class="px-3 py-1.5 rounded-full bg-[#263D32] hover:bg-[#C97855] text-xs font-medium text-white transition">TikTok</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#DCE3D8]/75">
+        <p>&copy; <span id="copyright-year">2026</span> FLUENTRA. All rights reserved. Where Every Thread Tells a Story.</p>
+        <a
+          href="#top-of-page"
+          id="back-to-top-btn"
+          aria-label="Back to top"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#263D32] hover:bg-[#C97855] text-white font-medium transition"
+        >
+          <span>Back to Top</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       10. MODALS & DRAWERS (SEARCH, PRODUCT DETAIL, CART, WISHLIST, CHECKOUT)
+       ===================================================================== -->
+  <div id="global-backdrop" class="overlay-backdrop" aria-hidden="true"></div>
+
+  <!-- Search Modal -->
+  <div id="search-modal" class="center-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="center-modal-panel max-w-2xl p-6 sm:p-8">
+      <div class="flex items-center justify-between border-b border-[#263D32]/10 pb-4 mb-5">
+        <h3 id="search-modal-title" class="font-editorial text-2xl sm:text-3xl font-bold">Search FLUENTRA Rugs</h3>
+        <button type="button" onclick="closeSearchModal()" aria-label="Close search" class="p-2 rounded-full hover:bg-[#263D32]/10 text-[#263D32]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <input
+        id="modal-search-input"
+        type="search"
+        placeholder="Search by name or style (e.g., Ivory, Persian, Moroccan, Terra)..."
+        class="w-full px-4 py-3.5 rounded-2xl bg-white border border-[#263D32]/20 text-sm outline-none focus:border-[#C97855] mb-5"
+      />
+      <div id="modal-search-results" class="space-y-3 max-h-80 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Product Details / Quick View Modal -->
+  <div id="product-detail-modal" class="center-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="center-modal-panel p-6 sm:p-8 relative">
+      <button
+        type="button"
+        onclick="closeProductDetailModal()"
+        aria-label="Close product details"
+        class="absolute top-5 right-5 z-10 p-2.5 rounded-full bg-white hover:bg-[#263D32] text-[#263D32] hover:text-white border border-[#263D32]/15 transition"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="product-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Drawer -->
+  <aside id="cart-drawer" class="slide-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <div class="p-6 border-b border-[#263D32]/10 flex items-center justify-between bg-white">
+      <div>
+        <h3 id="cart-drawer-title" class="font-editorial text-2xl font-bold">Shopping Cart</h3>
+        <p id="cart-drawer-subtitle" class="text-xs text-[#5A5E5A]">0 items</p>
+      </div>
+      <button type="button" onclick="closeCartDrawer()" aria-label="Close cart" class="p-2 rounded-full hover:bg-[#263D32]/10 text-[#263D32]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+    <div class="p-6 border-t border-[#263D32]/10 bg-white space-y-3">
+      <div class="flex justify-between text-sm text-[#5A5E5A]">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" class="font-semibold text-[#252525]">$0.00</span>
+      </div>
+      <div class="flex justify-between text-sm text-[#5A5E5A]">
+        <span>Shipping (Free over $250)</span>
+        <span id="cart-shipping" class="font-semibold text-[#263D32]">$0.00</span>
+      </div>
+      <div class="flex justify-between text-base font-bold text-[#263D32] pt-2 border-t border-[#263D32]/10">
+        <span>Total</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+      <button
+        id="proceed-to-checkout-btn"
+        type="button"
+        onclick="openCheckoutModal()"
+        class="btn-shimmer w-full py-3.5 rounded-full bg-[#C97855] hover:bg-[#B26240] text-white font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed"
+      >
+        Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside id="wishlist-drawer" class="slide-drawer" role="dialog" aria-modal="true" aria-labelledby="wishlist-drawer-title">
+    <div class="p-6 border-b border-[#263D32]/10 flex items-center justify-between bg-white">
+      <div>
+        <h3 id="wishlist-drawer-title" class="font-editorial text-2xl font-bold">Wishlist</h3>
+        <p class="text-xs text-[#5A5E5A]">Saved pieces &amp; quick cart transfer</p>
+      </div>
+      <button type="button" onclick="closeWishlistDrawer()" aria-label="Close wishlist" class="p-2 rounded-full hover:bg-[#263D32]/10 text-[#263D32]">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+  </aside>
+
+  <!-- Simulated Checkout Modal -->
+  <div id="checkout-modal" class="center-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="center-modal-panel max-w-4xl p-6 sm:p-8">
+      <div class="flex items-center justify-between border-b border-[#263D32]/10 pb-4 mb-5">
+        <div>
+          <h3 id="checkout-modal-title" class="font-editorial text-2xl sm:text-3xl font-bold">Demonstration Checkout</h3>
+          <p class="text-xs text-[#C97855] font-semibold mt-0.5">
+            Simulated checkout &amp; payment demonstration only — no real payments or orders are processed.
+          </p>
+        </div>
+        <button type="button" onclick="closeCheckoutModal()" aria-label="Close checkout" class="p-2 rounded-full hover:bg-[#263D32]/10 text-[#263D32]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="checkout-form-view" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <form id="checkout-form" class="lg:col-span-7 space-y-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="co-fullname" class="block text-xs font-bold uppercase tracking-wider text-[#263D32] mb-1">Full Name *</label>
+              <input id="co-fullname" type="text" required placeholder="Elena Rostova" class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#263D32]/20 text-sm outline-none focus:border-[#C97855]" />
+            </div>
+            <div>
+              <label for="co-email" class="block text-xs font-bold uppercase tracking-wider text-[#263D32] mb-1">Email Address *</label>
+              <input id="co-email" type="email" required placeholder="elena@example.com" class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#263D32]/20 text-sm outline-none focus:border-[#C97855]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="co-phone" class="block text-xs font-bold uppercase tracking-wider text-[#263D32] mb-1">Phone Number *</label>
+              <input id="co-phone" type="tel" required placeholder="+1 (555) 234-5678" class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#263D32]/20 text-sm outline-none focus:border-[#C97855]" />
+            </div>
+            <div>
+              <label for="co-city" class="block text-xs font-bold uppercase tracking-wider text-[#263D32] mb-1">City *</label>
+              <input id="co-city" type="text" required placeholder="Boston" class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#263D32]/20 text-sm outline-none focus:border-[#C97855]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label for="co-address" class="block text-xs font-bold uppercase tracking-wider text-[#263D32] mb-1">Delivery Address *</label>
+              <input id="co-address" type="text" required placeholder="88 Newbury Street, Apt 4A" class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#263D32]/20 text-sm outline-none focus:border-[#C97855]" />
+            </div>
+            <div>
+              <label for="co-postal" class="block text-xs font-bold uppercase tracking-wider text-[#263D32] mb-1">Postal Code *</label>
+              <input id="co-postal" type="text" required placeholder="02116" class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#263D32]/20 text-sm outline-none focus:border-[#C97855]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#263D32] mb-2">Payment Method (Demonstration)</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label class="flex items-center gap-2 p-3 rounded-xl bg-white border border-[#263D32]/20 cursor-pointer text-xs sm:text-sm font-medium">
+                <input type="radio" name="co-payment" value="Cash on Delivery" checked class="accent-[#C97855]" />
+                <span>Cash on Delivery</span>
+              </label>
+              <label class="flex items-center gap-2 p-3 rounded-xl bg-white border border-[#263D32]/20 cursor-pointer text-xs sm:text-sm font-medium">
+                <input type="radio" name="co-payment" value="Bank Transfer" class="accent-[#C97855]" />
+                <span>Bank Transfer</span>
+              </label>
+              <label class="flex items-center gap-2 p-3 rounded-xl bg-white border border-[#263D32]/20 cursor-pointer text-xs sm:text-sm font-medium">
+                <input type="radio" name="co-payment" value="Online Payment (Demo)" class="accent-[#C97855]" />
+                <span>Online Payment</span>
+              </label>
+            </div>
+
+            <div id="demo-card-fields" class="hidden mt-3 p-4 rounded-xl bg-[#F1ECE2] border border-[#263D32]/15 space-y-2.5">
+              <p class="text-xs text-[#5A5E5A] font-medium">Demonstration card preview — use sample numbers only.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" placeholder="4242 •••• •••• 4242 (Demo)" class="sm:col-span-2 px-3 py-2 rounded-lg bg-white border border-[#263D32]/15 text-xs" />
+                <input type="text" placeholder="MM/YY • CVC" class="px-3 py-2 rounded-lg bg-white border border-[#263D32]/15 text-xs" />
+              </div>
+            </div>
+          </div>
+
+          <p id="checkout-error-msg" class="text-xs font-semibold text-[#C97855] min-h-[1rem]"></p>
+
+          <button type="submit" class="btn-shimmer w-full py-3.5 rounded-full bg-[#263D32] hover:bg-[#1A2B23] text-white font-semibold text-sm transition">
+            Place Demonstration Order
+          </button>
+        </form>
+
+        <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-[#263D32]/10 space-y-4 h-fit">
+          <h4 class="font-editorial text-xl font-bold border-b border-[#263D32]/10 pb-2">Order Summary</h4>
+          <div id="checkout-summary-items" class="space-y-3 max-h-56 overflow-y-auto text-sm"></div>
+          <div class="border-t border-[#263D32]/10 pt-3 space-y-2 text-sm">
+            <div class="flex justify-between text-[#5A5E5A]">
+              <span>Subtotal</span>
+              <span id="co-subtotal">$0.00</span>
+            </div>
+            <div class="flex justify-between text-[#5A5E5A]">
+              <span>Shipping</span>
+              <span id="co-shipping">$0.00</span>
+            </div>
+            <div class="flex justify-between text-base font-bold text-[#263D32] pt-2 border-t border-[#263D32]/10">
+              <span>Total Amount</span>
+              <span id="co-total">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="checkout-confirmation-view" class="hidden text-center py-8 space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-[#DCE3D8] text-[#263D32] flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <span class="text-xs font-bold uppercase tracking-widest text-[#C97855]">Order Confirmation (Demonstration)</span>
+        <h4 class="font-editorial text-3xl sm:text-4xl font-bold">Thank You — Simulated Order Placed</h4>
+        <p id="confirmation-details-text" class="text-sm text-[#5A5E5A] max-w-lg mx-auto"></p>
+        <button type="button" onclick="closeCheckoutModal()" class="px-7 py-3 rounded-full bg-[#263D32] text-white text-sm font-semibold hover:bg-[#1A2B23] transition">
+          Back to Storefront
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info & Account Modal -->
+  <div id="info-modal" class="center-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="center-modal-panel max-w-xl p-6 sm:p-8">
+      <div class="flex items-center justify-between border-b border-[#263D32]/10 pb-3 mb-4">
+        <h3 id="info-modal-title" class="font-editorial text-2xl font-bold">FLUENTRA Information</h3>
+        <button type="button" onclick="closeInfoModal()" aria-label="Close modal" class="p-2 rounded-full hover:bg-[#263D32]/10 text-[#263D32]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="info-modal-body" class="text-sm text-[#252525] space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       SCRIPT.JS STRUCTURE — DATA, STORAGE, CATALOG, DRAWERS & CHECKOUT
+       ===================================================================== -->
+  <script>
+    function handleBrandLogoError(frameId) {
+      const frame = document.getElementById(frameId);
+      if (frame) frame.classList.add("is-logo-missing");
+    }
+
+    (function initFaviconFallback() {
+      const link = document.getElementById("site-favicon");
+      if (!link) return;
+      const testImg = new Image();
+      testImg.onerror = () => {
+        link.type = "image/svg+xml";
+        link.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23263D32'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23F8F5EF' font-family='Georgia,serif' font-size='34' font-weight='bold'%3EF%3C/text%3E%3C/svg%3E";
+      };
+      testImg.src = link.getAttribute("href") || "fluentra-logo.png";
+    })();
+
+    const CATEGORIES = [
+      { name: "Modern Rugs", tagline: "Clean lines & balanced contrast", image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" },
+      { name: "Traditional Rugs", tagline: "Classic borders & heritage poise", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" },
+      { name: "Persian Rugs", tagline: "Intricate medallions & rich yarns", image: "https://images.unsplash.com/photo-1575414003591-b37d11603a34?auto=format&fit=crop&w=800&q=80" },
+      { name: "Minimalist Rugs", tagline: "Serene ivory & organic calm", image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80" },
+      { name: "Shaggy Rugs", tagline: "Plush pile for cozy lounging", image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80" },
+      { name: "Luxury Carpets", tagline: "Generous weaves for grand rooms", image: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80" },
+      { name: "Round Rugs", tagline: "Soft circles for entryways & nooks", image: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80" },
+      { name: "Handmade Rugs", tagline: "Artisan loom craft & character", image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: "ivory-elegance-rug",
+        name: "Ivory Elegance Rug",
+        category: "Minimalist Rugs",
+        badge: "Bestseller",
+        discountPercent: 15,
+        price: 680,
+        originalPrice: 800,
+        rating: 4.9,
+        reviewCount: 64,
+        popularity: 99,
+        isNewArrival: false,
+        sizes: ["5' x 8'", "8' x 10'", "9' x 12'"],
+        colors: [
+          { name: "Warm Ivory", hex: "#F4EFE6" },
+          { name: "Sage Mist", hex: "#82947A" },
+          { name: "Charcoal", hex: "#252525" }
+        ],
+        shortDesc: "Hand-tufted wool in warm ivory with subtle loop texture.",
+        description: "Crafted from supple wool yarns, Ivory Elegance Rug brings serene warmth and soft texture under foot without overwhelming natural wood or linen furniture.",
+        specs: { material: "100% Wool", weave: "Hand-Tufted Loop & Cut", pile: "12 mm", delivery: "2–4 business days (Demo)" },
+        images: [
+          "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80"
+        ],
+        reviews: [{ author: "Hannah M. (Sample)", rating: 5, comment: "Soft, inviting, and easy to style in sunlit rooms." }]
+      },
+      {
+        id: "sahara-textured-carpet",
+        name: "Sahara Textured Carpet",
+        category: "Luxury Carpets",
+        badge: "Save 20%",
+        discountPercent: 20,
+        price: 960,
+        originalPrice: 1200,
+        rating: 4.8,
+        reviewCount: 41,
+        popularity: 91,
+        isNewArrival: false,
+        sizes: ["8' x 10'", "9' x 12'", "10' x 14'"],
+        colors: [
+          { name: "Dune Sand", hex: "#D6C3A5" },
+          { name: "Terracotta", hex: "#C97855" },
+          { name: "Deep Forest", hex: "#263D32" }
+        ],
+        shortDesc: "Textured wide-loom carpet with tactile ridges and cotton backing.",
+        description: "Sahara Textured Carpet anchors dining and living areas with layered bouclé ridges and warm sandy neutrals.",
+        specs: { material: "80% Wool, 20% Cotton", weave: "Hand-Loomed Texture", pile: "10 mm", delivery: "2–5 business days (Demo)" },
+        images: [
+          "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=1000&q=80"
+        ],
+        reviews: [{ author: "Nadia R. (Sample)", rating: 5, comment: "Substantial feel and great proportions under dining chairs." }]
+      },
+      {
+        id: "moroccan-dreams-rug",
+        name: "Moroccan Dreams Rug",
+        category: "Handmade Rugs",
+        badge: "New Arrival",
+        discountPercent: 0,
+        price: 740,
+        originalPrice: null,
+        rating: 4.9,
+        reviewCount: 53,
+        popularity: 95,
+        isNewArrival: true,
+        sizes: ["5' x 8'", "8' x 10'", "9' x 12'"],
+        colors: [
+          { name: "Ivory & Charcoal", hex: "#EAE4D7" },
+          { name: "Terracotta Accent", hex: "#C97855" }
+        ],
+        shortDesc: "Artisan diamond pattern with plush wool pile and gentle fringe.",
+        description: "Moroccan Dreams Rug pairs expressive geometric rhythm with cushiony wool comfort for bedrooms and studios.",
+        specs: { material: "100% Pure Wool", weave: "Hand-Knotted Artisanal", pile: "18 mm", delivery: "2–4 business days (Demo)" },
+        images: [
+          "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=1000&q=80"
+        ],
+        reviews: [{ author: "Sophie L. (Sample)", rating: 5, comment: "Added instant warmth and character to our bedroom." }]
+      },
+      {
+        id: "emerald-heritage-carpet",
+        name: "Emerald Heritage Carpet",
+        category: "Traditional Rugs",
+        badge: "Save 18%",
+        discountPercent: 18,
+        price: 1120,
+        originalPrice: 1365,
+        rating: 4.8,
+        reviewCount: 38,
+        popularity: 88,
+        isNewArrival: false,
+        sizes: ["6' x 9'", "8' x 10'", "9' x 12'"],
+        colors: [
+          { name: "Deep Forest", hex: "#263D32" },
+          { name: "Sage Green", hex: "#82947A" },
+          { name: "Warm Ivory", hex: "#F8F5EF" }
+        ],
+        shortDesc: "Deep forest and sage botanical border with classic symmetry.",
+        description: "Emerald Heritage Carpet highlights FLUENTRA's signature deep forest green and sage tones with timeless traditional balance.",
+        specs: { material: "Wool & Silk Blend", weave: "Fine Hand-Knotted", pile: "9 mm", delivery: "3–5 business days (Demo)" },
+        images: [
+          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1575414003591-b37d11603a34?auto=format&fit=crop&w=1000&q=80"
+        ],
+        reviews: [{ author: "Marcus T. (Sample)", rating: 5, comment: "Rich forest green tones that elevate formal seating." }]
+      },
+      {
+        id: "minimalist-cloud-rug",
+        name: "Minimalist Cloud Rug",
+        category: "Shaggy Rugs",
+        badge: "New Arrival",
+        discountPercent: 10,
+        price: 540,
+        originalPrice: 600,
+        rating: 4.7,
+        reviewCount: 72,
+        popularity: 93,
+        isNewArrival: true,
+        sizes: ["5' x 8'", "8' x 10'"],
+        colors: [
+          { name: "Cloud Ivory", hex: "#F8F5EF" },
+          { name: "Sage Dew", hex: "#B7C4B0" }
+        ],
+        shortDesc: "Cloud-soft high pile shag for quiet, barefoot comfort.",
+        description: "Minimalist Cloud Rug offers a plush, comforting pile designed for lounge areas, reading corners, and bedrooms.",
+        specs: { material: "Micro-Wool & Cotton", weave: "Plush High-Pile", pile: "26 mm", delivery: "2–4 business days (Demo)" },
+        images: [
+          "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80"
+        ],
+        reviews: [{ author: "Priya S. (Sample)", rating: 5, comment: "Super plush underfoot without feeling heavy." }]
+      },
+      {
+        id: "royal-persian-collection",
+        name: "Royal Persian Collection",
+        category: "Persian Rugs",
+        badge: "Save 22%",
+        discountPercent: 22,
+        price: 1680,
+        originalPrice: 2150,
+        rating: 5.0,
+        reviewCount: 29,
+        popularity: 97,
+        isNewArrival: false,
+        sizes: ["6' x 9'", "8' x 10'", "9' x 12'", "10' x 14'"],
+        colors: [
+          { name: "Terracotta & Ivory", hex: "#C97855" },
+          { name: "Deep Forest", hex: "#263D32" }
+        ],
+        shortDesc: "Ornate medallion motif with hand-spun wool and crisp detail.",
+        description: "Royal Persian Collection brings heirloom medallion detail and terracotta-and-ivory richness to statement interiors.",
+        specs: { material: "100% Hand-Spun Wool", weave: "High-Density Persian Knot", pile: "8 mm", delivery: "3–6 business days (Demo)" },
+        images: [
+          "https://images.unsplash.com/photo-1575414003591-b37d11603a34?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80"
+        ],
+        reviews: [{ author: "Arthur W. (Sample)", rating: 5, comment: "Detailed motif and refined balance of colors." }]
+      },
+      {
+        id: "terra-weave-rug",
+        name: "Terra Weave Rug",
+        category: "Modern Rugs",
+        badge: "Bestseller",
+        discountPercent: 12,
+        price: 615,
+        originalPrice: 700,
+        rating: 4.8,
+        reviewCount: 47,
+        popularity: 90,
+        isNewArrival: false,
+        sizes: ["5' x 8'", "8' x 10'", "9' x 12'"],
+        colors: [
+          { name: "Terracotta", hex: "#C97855" },
+          { name: "Warm Ivory", hex: "#F8F5EF" },
+          { name: "Sage Green", hex: "#82947A" }
+        ],
+        shortDesc: "Warm terracotta weave accented with ivory and sage bands.",
+        description: "Terra Weave Rug pairs earthy terracotta warmth with clean modern stripes for living rooms and dining spaces.",
+        specs: { material: "Wool & Cotton Weave", weave: "Hand-Woven Modern", pile: "7 mm", delivery: "2–4 business days (Demo)" },
+        images: [
+          "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
+        ],
+        reviews: [{ author: "Liam C. (Sample)", rating: 5, comment: "The terracotta tone warms up modern rooms right away." }]
+      },
+      {
+        id: "nordic-comfort-carpet",
+        name: "Nordic Comfort Carpet",
+        category: "Modern Rugs",
+        badge: "New Arrival",
+        discountPercent: 0,
+        price: 830,
+        originalPrice: null,
+        rating: 4.7,
+        reviewCount: 34,
+        popularity: 85,
+        isNewArrival: true,
+        sizes: ["6' x 9'", "8' x 10'", "9' x 12'"],
+        colors: [
+          { name: "Sage Green", hex: "#82947A" },
+          { name: "Warm Ivory", hex: "#F8F5EF" }
+        ],
+        shortDesc: "Calm Nordic weave with marled yarns and tailored edges.",
+        description: "Nordic Comfort Carpet delivers understated Scandinavian simplicity with a soft, inviting wool surface.",
+        specs: { material: "Wool & Organic Cotton", weave: "Hand-Loomed Rib", pile: "11 mm", delivery: "2–4 business days (Demo)" },
+        images: [
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80"
+        ],
+        reviews: [{ author: "Freja N. (Sample)", rating: 5, comment: "Clean texture that pairs effortlessly with light wood." }]
+      },
+      {
+        id: "veranda-round-weave",
+        name: "Veranda Round Weave Rug",
+        category: "Round Rugs",
+        badge: "Save 15%",
+        discountPercent: 15,
+        price: 490,
+        originalPrice: 575,
+        rating: 4.8,
+        reviewCount: 26,
+        popularity: 82,
+        isNewArrival: true,
+        sizes: ["6' Round", "8' Round"],
+        colors: [
+          { name: "Sage Green", hex: "#82947A" },
+          { name: "Terracotta", hex: "#C97855" }
+        ],
+        shortDesc: "Circular woven rug designed for entryways, round tables, and nooks.",
+        description: "Veranda Round Weave Rug brings soft circular geometry to foyers, reading corners, and breakfast tables.",
+        specs: { material: "100% Combed Wool", weave: "Hand-Braided & Tufted", pile: "9 mm", delivery: "2–4 business days (Demo)" },
+        images: [
+          "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=1000&q=80"
+        ],
+        reviews: [{ author: "Camille D. (Sample)", rating: 5, comment: "Looks lovely in our entryway and stays flat." }]
+      }
+    ];
+
+    const WHY_CHOOSE_ITEMS = [
+      { title: "Premium Quality", desc: "Thoughtful construction and resilient yarns crafted for lasting appeal." },
+      { title: "Carefully Selected Designs", desc: "Harmonious patterns and palettes tailored for contemporary and classic rooms." },
+      { title: "Comfortable Materials", desc: "Soft wool and natural blends chosen for everyday tactile comfort." },
+      { title: "Secure Shopping", desc: "Clear pricing, full sizing details, and straightforward bag & checkout summaries." },
+      { title: "Reliable Delivery", desc: "Careful rolled packaging and predictable shipping estimates." },
+      { title: "Customer Satisfaction", desc: "Helpful sizing guidance and responsive support from thread to room." }
+    ];
+
+    const SAMPLE_TESTIMONIALS = [
+      { name: "Camila Lindholm (Sample)", rating: 5, product: "Ivory Elegance Rug", quote: "Warm ivory tones that brighten our living room while feeling soft underfoot." },
+      { name: "Julian Mercer (Sample)", rating: 5, product: "Royal Persian Collection", quote: "Classic medallion detail with rich color balance across the whole weave." },
+      { name: "Amara Okafor (Sample)", rating: 5, product: "Terra Weave Rug", quote: "Terracotta and sage bring an inviting, grounded feel to our space." }
+    ];
+
+    const STORAGE_KEYS = { CART: "fluentra_cart_v2", WISHLIST: "fluentra_wishlist_v2" };
+    const filterState = { search: "", category: "All", maxPrice: 2500, minRating: 0, sort: "popularity", onlyNewArrivals: false, onlyBestsellers: false };
+
+    let cart = readStorage(STORAGE_KEYS.CART, []);
+    let wishlist = readStorage(STORAGE_KEYS.WISHLIST, ["ivory-elegance-rug"]);
+
+    function readStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function writeStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {}
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById("category-grid");
+      if (!grid) return;
+      grid.innerHTML = CATEGORIES.map((cat) => `
+        <button type="button" onclick="selectCategoryAndScroll('${escapeAttr(cat.name)}')" class="category-card group text-left h-64 sm:h-72 w-full">
+          <img
+            src="${cat.image}"
+            alt="${escapeAttr(cat.name)}"
+            class="w-full h-full object-cover"
+            onerror="this.src='https://placehold.co/600x700/263D32/F8F5EF?text=${encodeURIComponent(cat.name)}';"
+          />
+          <div class="category-scrim absolute inset-0 flex flex-col justify-end p-5 text-white">
+            <span class="text-[11px] uppercase tracking-[0.16em] text-[#E6B89C] font-semibold">Category</span>
+            <h3 class="font-editorial text-2xl font-bold text-white mt-0.5">${escapeHtml(cat.name)}</h3>
+            <p class="text-xs text-[#F8F5EF]/85 mt-1">${escapeHtml(cat.tagline)}</p>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function renderSidebarCategories() {
+      const list = document.getElementById("sidebar-category-list");
+      if (!list) return;
+      const cats = ["All", ...CATEGORIES.map((c) => c.name)];
+      list.innerHTML = cats.map((cat) => {
+        const active = !filterState.onlyNewArrivals && !filterState.onlyBestsellers && filterState.category === cat;
+        return `
+          <button
+            type="button"
+            onclick="setCategoryFilter('${escapeAttr(cat)}')"
+            class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm transition ${
+              active ? "bg-[#263D32] text-white font-semibold" : "text-[#252525] hover:bg-[#F8F5EF] font-medium"
+            }"
+          >
+            <span>${escapeHtml(cat === "All" ? "All Rugs" : cat)}</span>
+            <span class="text-xs opacity-75">${cat === "All" ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === cat).length}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function getFilteredProducts() {
+      let list = PRODUCTS.filter((p) => {
+        const q = filterState.search.trim().toLowerCase();
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        const matchCat = filterState.category === "All" || p.category === filterState.category;
+        const matchPrice = p.price <= Number(filterState.maxPrice);
+        const matchRating = p.rating >= Number(filterState.minRating);
+        const matchNew = !filterState.onlyNewArrivals || p.isNewArrival;
+        const matchBest = !filterState.onlyBestsellers || p.popularity >= 90;
+        return matchSearch && matchCat && matchPrice && matchRating && matchNew && matchBest;
+      });
+
+      if (filterState.sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+      else if (filterState.sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+      else if (filterState.sort === "rating-desc") list = [...list].sort((a, b) => b.rating - a.rating);
+      else list = [...list].sort((a, b) => b.popularity - a.popularity);
+
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const empty = document.getElementById("empty-products-state");
+      const pill = document.getElementById("result-count-pill");
+      const summary = document.getElementById("active-filter-summary");
+      if (!grid || !empty) return;
+
+      const items = getFilteredProducts();
+      if (pill) pill.textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
+
+      const labels = [];
+      if (filterState.onlyNewArrivals) labels.push("New Arrivals");
+      if (filterState.onlyBestsellers) labels.push("Bestsellers");
+      if (filterState.category !== "All") labels.push(filterState.category);
+      if (filterState.maxPrice < 2500) labels.push(`Max $${filterState.maxPrice}`);
+      if (filterState.minRating > 0) labels.push(`${filterState.minRating}★+`);
+      if (filterState.search.trim()) labels.push(`"${filterState.search.trim()}"`);
+      if (summary) summary.textContent = labels.length ? `Filtered by: ${labels.join(" • ")}` : "Showing all signature weaves crafted for warmth, tactile comfort, and timeless rooms.";
+
+      renderSidebarCategories();
+
+      if (!items.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = items.map((p) => {
+        const wished = wishlist.includes(p.id);
+        const badgeLabel = p.discountPercent > 0 ? `${p.badge} (-${p.discountPercent}%)` : (p.badge || "Featured");
+        return `
+          <article class="product-card flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="relative aspect-[4/3] overflow-hidden bg-[#F1ECE2]">
+                <img
+                  src="${p.images[0]}"
+                  alt="${escapeAttr(p.name)}"
+                  class="product-img w-full h-full object-cover cursor-pointer"
+                  onclick="openProductDetailModal('${p.id}')"
+                  onerror="this.src='https://placehold.co/600x450/F8F5EF/263D32?text=${encodeURIComponent(p.name)}';"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-[#263D32] text-[#F8F5EF]">
+                  ${escapeHtml(badgeLabel)}
+                </span>
+                <button
+                  type="button"
+                  onclick="toggleWishlist('${p.id}')"
+                  aria-label="Toggle wishlist for ${escapeAttr(p.name)}"
+                  class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/95 hover:bg-white shadow-sm flex items-center justify-center transition ${wished ? "text-[#C97855]" : "text-[#263D32]"}"
+                >
+                  <svg class="w-4 h-4" fill="${wished ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onclick="openProductDetailModal('${p.id}')"
+                  class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-white/95 hover:bg-[#263D32] text-[#263D32] hover:text-white text-xs font-semibold shadow-sm transition"
+                >
+                  Quick View
+                </button>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center justify-between text-xs text-[#82947A] font-semibold uppercase tracking-wider">
+                  <span>${escapeHtml(p.category)}</span>
+                  <span class="text-[#252525]">★ ${p.rating.toFixed(1)} (${p.reviewCount})</span>
+                </div>
+                <h3 onclick="openProductDetailModal('${p.id}')" class="font-editorial text-2xl font-bold text-[#263D32] hover:text-[#C97855] cursor-pointer transition mt-1">
+                  ${escapeHtml(p.name)}
+                </h3>
+                <p class="text-xs text-[#5A5E5A] mt-1.5 line-clamp-2">${escapeHtml(p.shortDesc)}</p>
+                <div class="flex items-center gap-2 mt-3">
+                  ${p.colors.map((c) => `<span title="${escapeAttr(c.name)}" class="w-4 h-4 rounded-full border border-black/15 inline-block" style="background:${c.hex};"></span>`).join("")}
+                </div>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-3 border-t border-[#263D32]/5">
+              <div>
+                <span class="text-lg font-bold text-[#263D32]">$${p.price.toLocaleString()}</span>
+                ${p.originalPrice ? `<span class="text-xs text-[#8A8E8A] line-through ml-1.5">$${p.originalPrice.toLocaleString()}</span>` : ""}
+              </div>
+              <button type="button" onclick="quickAddToCart('${p.id}')" class="btn-shimmer px-4 py-2 rounded-full bg-[#263D32] hover:bg-[#C97855] text-white text-xs font-semibold transition">
+                Add to Cart
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderWhyChooseUs() {
+      const grid = document.getElementById("why-choose-grid");
+      if (!grid) return;
+      grid.innerHTML = WHY_CHOOSE_ITEMS.map((item, idx) => `
+        <div class="p-6 rounded-2xl bg-[#1A2B23]/80 border border-[#82947A]/25 hover:border-[#C97855]/70 transition">
+          <span class="inline-block text-xs font-bold text-[#E6B89C] tracking-widest mb-2">0${idx + 1}</span>
+          <h3 class="font-editorial text-2xl font-bold text-white">${escapeHtml(item.title)}</h3>
+          <p class="text-sm text-[#DCE3D8]/85 mt-2">${escapeHtml(item.desc)}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderTestimonials() {
+      const grid = document.getElementById("testimonials-grid");
+      if (!grid) return;
+      grid.innerHTML = SAMPLE_TESTIMONIALS.map((t) => `
+        <article class="bg-white p-6 rounded-2xl border border-[#263D32]/10 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-[#C97855]">${"★".repeat(t.rating)}</span>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#F8F5EF] text-[#263D32] font-medium">${escapeHtml(t.product)}</span>
+            </div>
+            <p class="font-editorial italic text-xl text-[#263D32]">“${escapeHtml(t.quote)}”</p>
+          </div>
+          <p class="text-xs font-semibold text-[#5A5E5A] pt-2 border-t border-[#263D32]/10">— ${escapeHtml(t.name)}</p>
+        </article>
+      `).join("");
+    }
+
+    function setCategoryFilter(cat) {
+      filterState.category = cat;
+      filterState.onlyNewArrivals = false;
+      filterState.onlyBestsellers = false;
+      renderProducts();
+    }
+
+    function selectCategoryAndScroll(cat) {
+      setCategoryFilter(cat);
+      document.getElementById("shop-section")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function filterByTag(tag) {
+      if (tag === "New Arrival") {
+        filterState.onlyNewArrivals = true;
+        filterState.onlyBestsellers = false;
+        filterState.category = "All";
+      }
+      renderProducts();
+      document.getElementById("shop-section")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function filterByBestsellers() {
+      filterState.onlyBestsellers = true;
+      filterState.onlyNewArrivals = false;
+      filterState.category = "All";
+      renderProducts();
+      document.getElementById("shop-section")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetAllFilters() {
+      filterState.search = "";
+      filterState.category = "All";
+      filterState.maxPrice = 2500;
+      filterState.minRating = 0;
+      filterState.sort = "popularity";
+      filterState.onlyNewArrivals = false;
+      filterState.onlyBestsellers = false;
+      const s = document.getElementById("shop-search-input");
+      const r = document.getElementById("max-price-range");
+      const l = document.getElementById("max-price-label");
+      const o = document.getElementById("sort-select");
+      if (s) s.value = "";
+      if (r) r.value = "2500";
+      if (l) l.textContent = "$2,500";
+      if (o) o.value = "popularity";
+      document.querySelectorAll(".rating-filter-btn").forEach((btn) => {
+        const isAll = btn.dataset.rating === "0";
+        btn.className = isAll
+          ? "rating-filter-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium bg-[#263D32] text-white transition"
+          : "rating-filter-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium bg-[#F8F5EF] hover:bg-[#DCE3D8]/60 text-[#252525] transition";
+      });
+      renderProducts();
+    }
+
+    function resetShopFiltersAndScroll() {
+      resetAllFilters();
+      document.getElementById("shop-section")?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    let detailProduct = null;
+    let detailSize = "";
+    let detailColor = "";
+    let detailQty = 1;
+
+    function openProductDetailModal(id) {
+      const p = PRODUCTS.find((item) => item.id === id);
+      if (!p) return;
+      detailProduct = p;
+      detailSize = p.sizes[0];
+      detailColor = p.colors[0].name;
+      detailQty = 1;
+      renderDetailModal(p.images[0]);
+      openModal("product-detail-modal");
+    }
+
+    function renderDetailModal(imgSrc) {
+      const p = detailProduct;
+      const box = document.getElementById("product-detail-content");
+      if (!p || !box) return;
+      const related = PRODUCTS.filter((item) => item.id !== p.id).slice(0, 2);
+      const wished = wishlist.includes(p.id);
+
+      box.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-7">
+          <div class="md:col-span-6 space-y-3">
+            <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-white border border-[#263D32]/10">
+              <img id="detail-main-img" src="${imgSrc || p.images[0]}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex items-center gap-2.5">
+              ${p.images.map((url, idx) => `
+                <button type="button" onclick="switchDetailImg('${url}')" class="w-20 h-16 rounded-xl overflow-hidden border-2 ${(imgSrc || p.images[0]) === url ? "border-[#C97855]" : "border-transparent opacity-75"}">
+                  <img src="${url}" alt="${escapeAttr(p.name)} thumbnail ${idx + 1}" class="w-full h-full object-cover" />
+                </button>
+              `).join("")}
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-[#263D32]/10 text-xs space-y-1.5">
+              <p class="font-bold uppercase tracking-wider text-[#263D32] mb-1">Specifications &amp; Delivery</p>
+              <div class="flex justify-between"><span class="text-[#5A5E5A]">Material:</span><span class="font-semibold">${escapeHtml(p.specs.material)}</span></div>
+              <div class="flex justify-between"><span class="text-[#5A5E5A]">Construction:</span><span class="font-semibold">${escapeHtml(p.specs.weave)}</span></div>
+              <div class="flex justify-between"><span class="text-[#5A5E5A]">Pile Height:</span><span class="font-semibold">${escapeHtml(p.specs.pile)}</span></div>
+              <div class="flex justify-between"><span class="text-[#5A5E5A]">Delivery:</span><span class="font-semibold text-[#263D32]">${escapeHtml(p.specs.delivery)}</span></div>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 space-y-5 pr-0 md:pr-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.18em] text-[#82947A]">${escapeHtml(p.category)}</span>
+              <h2 id="detail-title" class="text-3xl sm:text-4xl font-bold mt-1">${escapeHtml(p.name)}</h2>
+              <div class="flex items-center gap-3 mt-2">
+                <span class="text-2xl font-bold text-[#263D32]">$${p.price.toLocaleString()}</span>
+                ${p.originalPrice ? `<span class="text-sm text-[#8A8E8A] line-through">$${p.originalPrice.toLocaleString()}</span>` : ""}
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#DCE3D8] text-[#263D32]">★ ${p.rating.toFixed(1)} (${p.reviewCount})</span>
+              </div>
+            </div>
+
+            <p class="text-sm text-[#5A5E5A]">${escapeHtml(p.description)}</p>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#263D32] mb-2">Size</label>
+              <div class="flex flex-wrap gap-2">
+                ${p.sizes.map((sz) => `
+                  <button type="button" onclick="pickDetailSize('${escapeAttr(sz)}')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition ${detailSize === sz ? "bg-[#263D32] text-white border-[#263D32]" : "bg-white text-[#252525] border-[#263D32]/20"}">
+                    ${escapeHtml(sz)}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-[#263D32] mb-2">Colour: <span class="text-[#C97855] normal-case">${escapeHtml(detailColor)}</span></label>
+              <div class="flex flex-wrap gap-2.5">
+                ${p.colors.map((col) => `
+                  <button type="button" onclick="pickDetailColor('${escapeAttr(col.name)}')" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${detailColor === col.name ? "bg-white border-[#C97855] ring-2 ring-[#C97855]/30 font-semibold" : "bg-white/70 border-[#263D32]/15"}">
+                    <span class="w-3.5 h-3.5 rounded-full border border-black/15" style="background:${col.hex};"></span>
+                    <span>${escapeHtml(col.name)}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <div class="inline-flex items-center rounded-full bg-white border border-[#263D32]/20 px-2 py-1">
+                <button type="button" onclick="stepDetailQty(-1)" class="w-8 h-8 rounded-full font-bold text-[#263D32]">−</button>
+                <span id="detail-qty" class="px-3 text-sm font-bold">${detailQty}</span>
+                <button type="button" onclick="stepDetailQty(1)" class="w-8 h-8 rounded-full font-bold text-[#263D32]">+</button>
+              </div>
+              <button type="button" onclick="submitDetailCart(false)" class="btn-shimmer flex-1 py-3 px-5 rounded-full bg-[#263D32] hover:bg-[#1A2B23] text-white text-sm font-semibold transition">
+                Add to Cart
+              </button>
+              <button type="button" onclick="submitDetailCart(true)" class="py-3 px-5 rounded-full bg-[#C97855] hover:bg-[#B26240] text-white text-sm font-semibold transition">
+                Buy Now
+              </button>
+              <button type="button" onclick="toggleWishlist('${p.id}'); openProductDetailModal('${p.id}');" aria-label="Toggle wishlist" class="p-3 rounded-full bg-white border border-[#263D32]/20 ${wished ? "text-[#C97855]" : "text-[#263D32]"}">
+                <svg class="w-5 h-5" fill="${wished ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="pt-3 border-t border-[#263D32]/10 space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#263D32]">Customer Reviews (Sample)</p>
+              ${p.reviews.map((r) => `
+                <div class="p-3 rounded-xl bg-white/80 text-xs">
+                  <div class="flex justify-between font-semibold text-[#263D32]"><span>${escapeHtml(r.author)}</span><span class="text-[#C97855]">${"★".repeat(r.rating)}</span></div>
+                  <p class="text-[#5A5E5A] mt-1">${escapeHtml(r.comment)}</p>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="pt-3 border-t border-[#263D32]/10">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#263D32] mb-2">Related Rugs</p>
+              <div class="grid grid-cols-2 gap-3">
+                ${related.map((rel) => `
+                  <button type="button" onclick="openProductDetailModal('${rel.id}')" class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-[#263D32]/10 hover:border-[#C97855] text-left transition">
+                    <img src="${rel.images[0]}" alt="${escapeAttr(rel.name)}" class="w-12 h-12 rounded-lg object-cover shrink-0" />
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-[#263D32] truncate">${escapeHtml(rel.name)}</p>
+                      <p class="text-xs text-[#C97855] font-semibold">$${rel.price}</p>
+                    </div>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchDetailImg(url) {
+      const el = document.getElementById("detail-main-img");
+      if (el) el.src = url;
+    }
+    function pickDetailSize(sz) {
+      detailSize = sz;
+      renderDetailModal(document.getElementById("detail-main-img")?.src);
+    }
+    function pickDetailColor(col) {
+      detailColor = col;
+      renderDetailModal(document.getElementById("detail-main-img")?.src);
+    }
+    function stepDetailQty(d) {
+      detailQty = Math.max(1, Math.min(10, detailQty + d));
+      const el = document.getElementById("detail-qty");
+      if (el) el.textContent = String(detailQty);
+    }
+    function submitDetailCart(buyNow) {
+      if (!detailProduct) return;
+      addToCart(detailProduct.id, detailSize, detailColor, detailQty);
+      closeProductDetailModal();
+      if (buyNow) openCheckoutModal();
+      else openCartDrawer();
+    }
+
+    function quickAddToCart(id) {
+      const p = PRODUCTS.find((item) => item.id === id);
+      if (!p) return;
+      addToCart(p.id, p.sizes[0], p.colors[0].name, 1);
+      showToast(`Added "${p.name}" to cart.`);
+    }
+
+    function addToCart(id, size, color, qty) {
+      const p = PRODUCTS.find((item) => item.id === id);
+      if (!p) return;
+      const idx = cart.findIndex((i) => i.id === id && i.size === size && i.color === color);
+      if (idx > -1) cart[idx].qty += qty;
+      else cart.push({ id: p.id, name: p.name, price: p.price, image: p.images[0], size, color, qty });
+      writeStorage(STORAGE_KEYS.CART, cart);
+      updateCartUI();
+    }
+
+    function changeCartQty(idx, d) {
+      if (!cart[idx]) return;
+      cart[idx].qty += d;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      writeStorage(STORAGE_KEYS.CART, cart);
+      updateCartUI();
+    }
+
+    function removeFromCart(idx) {
+      if (!cart[idx]) return;
+      const name = cart[idx].name;
+      cart.splice(idx, 1);
+      writeStorage(STORAGE_KEYS.CART, cart);
+      updateCartUI();
+      showToast(`Removed "${name}".`);
+    }
+
+    function getCartTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = subtotal === 0 ? 0 : (subtotal >= 250 ? 0 : 35);
+      const total = subtotal + shipping;
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      return { subtotal, shipping, total, count };
+    }
+
+    function updateCartUI() {
+      const { subtotal, shipping, total, count } = getCartTotals();
+      const badge = document.getElementById("cart-badge");
+      const subTitle = document.getElementById("cart-drawer-subtitle");
+      const container = document.getElementById("cart-items-container");
+      const subEl = document.getElementById("cart-subtotal");
+      const shipEl = document.getElementById("cart-shipping");
+      const totEl = document.getElementById("cart-total");
+      const btn = document.getElementById("proceed-to-checkout-btn");
+
+      if (badge) badge.textContent = String(count);
+      if (subTitle) subTitle.textContent = `${count} ${count === 1 ? "item" : "items"}`;
+      if (subEl) subEl.textContent = `$${subtotal.toFixed(2)}`;
+      if (shipEl) shipEl.textContent = shipping === 0 && subtotal > 0 ? "FREE" : `$${shipping.toFixed(2)}`;
+      if (totEl) totEl.textContent = `$${total.toFixed(2)}`;
+      if (btn) btn.disabled = cart.length === 0;
+
+      if (!container) return;
+      if (!cart.length) {
+        container.innerHTML = `
+          <div class="text-center py-14 px-4 space-y-3">
+            <h4 class="font-editorial text-2xl font-bold">Your Cart Is Empty</h4>
+            <p class="text-xs text-[#5A5E5A]">Browse our rugs and add pieces to your bag.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-3.5 p-3.5 rounded-2xl bg-white border border-[#263D32]/10">
+          <img src="${item.image}" alt="${escapeAttr(item.name)}" class="w-20 h-20 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-editorial text-lg font-bold text-[#263D32] truncate">${escapeHtml(item.name)}</h4>
+              <button type="button" onclick="removeFromCart(${idx})" aria-label="Remove item" class="text-xs text-[#7A7E7A] hover:text-[#C97855]">✕</button>
+            </div>
+            <p class="text-xs text-[#5A5E5A] mt-0.5">${escapeHtml(item.size)} • ${escapeHtml(item.color)} • $${item.price} each</p>
+            <div class="flex items-center justify-between mt-3">
+              <div class="inline-flex items-center rounded-full border border-[#263D32]/20 bg-[#F8F5EF]">
+                <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-7 h-7 text-xs font-bold">−</button>
+                <span class="px-2.5 text-xs font-bold">${item.qty}</span>
+                <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-7 h-7 text-xs font-bold">+</button>
+              </div>
+              <span class="text-sm font-bold text-[#263D32]">$${(item.price * item.qty).toLocaleString()}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleWishlist(id) {
+      const idx = wishlist.indexOf(id);
+      const p = PRODUCTS.find((item) => item.id === id);
+      if (idx > -1) {
+        wishlist.splice(idx, 1);
+        showToast(`Removed "${p?.name || "rug"}" from wishlist.`);
+      } else {
+        wishlist.push(id);
+        showToast(`Saved "${p?.name || "rug"}" to wishlist.`);
+      }
+      writeStorage(STORAGE_KEYS.WISHLIST, wishlist);
+      updateWishlistUI();
+      renderProducts();
+    }
+
+    function moveWishlistItemToCart(id) {
+      const p = PRODUCTS.find((item) => item.id === id);
+      if (!p) return;
+      addToCart(p.id, p.sizes[0], p.colors[0].name, 1);
+      wishlist = wishlist.filter((x) => x !== id);
+      writeStorage(STORAGE_KEYS.WISHLIST, wishlist);
+      updateWishlistUI();
+      renderProducts();
+      closeWishlistDrawer();
+      openCartDrawer();
+      showToast(`Moved "${p.name}" to cart.`);
+    }
+
+    function updateWishlistUI() {
+      const badge = document.getElementById("wishlist-badge");
+      const container = document.getElementById("wishlist-items-container");
+      if (badge) badge.textContent = String(wishlist.length);
+      if (!container) return;
+
+      const saved = PRODUCTS.filter((p) => wishlist.includes(p.id));
+      if (!saved.length) {
+        container.innerHTML = `
+          <div class="text-center py-14 px-4 space-y-3">
+            <h4 class="font-editorial text-2xl font-bold">Wishlist Is Empty</h4>
+            <p class="text-xs text-[#5A5E5A]">Click the heart icon on any rug to save it here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = saved.map((p) => `
+        <div class="flex gap-3.5 p-3.5 rounded-2xl bg-white border border-[#263D32]/10">
+          <img src="${p.images[0]}" alt="${escapeAttr(p.name)}" class="w-20 h-20 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-editorial text-lg font-bold text-[#263D32] truncate">${escapeHtml(p.name)}</h4>
+            <p class="text-xs font-bold text-[#C97855]">$${p.price.toLocaleString()}</p>
+            <div class="flex items-center gap-2 mt-2.5">
+              <button type="button" onclick="moveWishlistItemToCart('${p.id}')" class="px-3 py-1.5 rounded-full bg-[#263D32] text-white text-xs font-semibold">Move to Cart</button>
+              <button type="button" onclick="toggleWishlist('${p.id}')" class="px-3 py-1.5 rounded-full border border-[#263D32]/20 text-xs text-[#5A5E5A]">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCheckoutModal() {
+      closeCartDrawer();
+      closeWishlistDrawer();
+      document.getElementById("checkout-form-view")?.classList.remove("hidden");
+      document.getElementById("checkout-confirmation-view")?.classList.add("hidden");
+
+      const { subtotal, shipping, total } = getCartTotals();
+      const items = cart.length ? cart : [{ name: PRODUCTS[0].name, size: PRODUCTS[0].sizes[0], color: PRODUCTS[0].colors[0].name, price: PRODUCTS[0].price, qty: 1 }];
+      const subVal = cart.length ? subtotal : PRODUCTS[0].price;
+      const shipVal = subVal >= 250 ? 0 : 35;
+      const totVal = subVal + shipVal;
+
+      const sumEl = document.getElementById("checkout-summary-items");
+      if (sumEl) {
+        sumEl.innerHTML = items.map((it) => `
+          <div class="flex justify-between gap-2">
+            <div><p class="font-semibold text-[#263D32]">${escapeHtml(it.name)} × ${it.qty}</p><p class="text-xs text-[#7A7E7A]">${escapeHtml(it.size)} • ${escapeHtml(it.color)}</p></div>
+            <span class="font-semibold">$${(it.price * it.qty).toLocaleString()}</span>
+          </div>
+        `).join("");
+      }
+      document.getElementById("co-subtotal").textContent = `$${subVal.toFixed(2)}`;
+      document.getElementById("co-shipping").textContent = shipVal === 0 ? "FREE" : `$${shipVal.toFixed(2)}`;
+      document.getElementById("co-total").textContent = `$${totVal.toFixed(2)}`;
+
+      openModal("checkout-modal");
+    }
+
+    function closeCheckoutModal() {
+      closeModal("checkout-modal");
+    }
+
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("co-fullname").value.trim();
+      const email = document.getElementById("co-email").value.trim();
+      const phone = document.getElementById("co-phone").value.trim();
+      const city = document.getElementById("co-city").value.trim();
+      const address = document.getElementById("co-address").value.trim();
+      const postal = document.getElementById("co-postal").value.trim();
+      const method = document.querySelector('input[name="co-payment"]:checked')?.value || "Cash on Delivery";
+      const err = document.getElementById("checkout-error-msg");
+
+      if (!name || !email || !phone || !city || !address || !postal) {
+        err.textContent = "Please fill in all required customer and delivery fields.";
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        err.textContent = "Please enter a valid email address.";
+        return;
+      }
+
+      err.textContent = "";
+      cart = [];
+      writeStorage(STORAGE_KEYS.CART, cart);
+      updateCartUI();
+
+      const code = "FLN-DEMO-" + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("checkout-form-view").classList.add("hidden");
+      document.getElementById("checkout-confirmation-view").classList.remove("hidden");
+      document.getElementById("confirmation-details-text").innerHTML = `
+        Simulated order <strong>${escapeHtml(code)}</strong> recorded for <strong>${escapeHtml(name)}</strong> (${escapeHtml(address)}, ${escapeHtml(city)} ${escapeHtml(postal)}) using <em>${escapeHtml(method)}</em>. This is a demonstration only—no real payment was made.
+      `;
+    }
+
+    function openSearchModal() {
+      openModal("search-modal");
+      const inp = document.getElementById("modal-search-input");
+      if (inp) { inp.value = ""; setTimeout(() => inp.focus(), 50); }
+      renderSearchModalList("");
+    }
+    function closeSearchModal() { closeModal("search-modal"); }
+
+    function renderSearchModalList(q) {
+      const box = document.getElementById("modal-search-results");
+      if (!box) return;
+      const term = q.trim().toLowerCase();
+      const matches = PRODUCTS.filter((p) => !term || p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term));
+      if (!matches.length) {
+        box.innerHTML = `<p class="text-sm text-[#5A5E5A] text-center py-6">No matching rugs found.</p>`;
+        return;
+      }
+      box.innerHTML = matches.map((p) => `
+        <button type="button" onclick="closeSearchModal(); openProductDetailModal('${p.id}');" class="w-full flex items-center justify-between gap-4 p-3 rounded-xl bg-white hover:bg-[#F1ECE2] border border-[#263D32]/10 text-left transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${p.images[0]}" alt="${escapeAttr(p.name)}" class="w-12 h-12 rounded-lg object-cover shrink-0" />
+            <div class="min-w-0">
+              <p class="font-editorial text-lg font-bold text-[#263D32] truncate">${escapeHtml(p.name)}</p>
+              <p class="text-xs text-[#82947A]">${escapeHtml(p.category)} • ★ ${p.rating.toFixed(1)}</p>
+            </div>
+          </div>
+          <span class="text-sm font-bold text-[#263D32]">$${p.price}</span>
+        </button>
+      `).join("");
+    }
+
+    function openInfoModal(key) {
+      const map = {
+        account: { title: "Account & Session Summary", html: `<p>Cart items: <strong>${getCartTotals().count}</strong> &nbsp;|&nbsp; Wishlist items: <strong>${wishlist.length}</strong>.</p><p class="text-xs text-[#5A5E5A]">Saved locally in your browser for this demonstration storefront.</p>` },
+        faq: { title: "Frequently Asked Questions", html: `<p><strong>Sizing:</strong> Allow 18–24 inches around dining tables and anchor front sofa legs on living room rugs.</p><p><strong>Demo Store:</strong> Checkout and payments are simulated demonstrations.</p>` },
+        shipping: { title: "Shipping Information", html: `<p>Complimentary shipping on demonstration orders over $250; $35 flat estimate below $250.</p>` },
+        returns: { title: "Return Policy", html: `<p>Unused rugs in original condition may be returned within 30 days under demonstration policy terms.</p>` },
+        privacy: { title: "Privacy Policy", html: `<p>Bag and wishlist state persist locally in browser storage; no real payment data is collected.</p>` },
+        terms: { title: "Terms and Conditions", html: `<p>Provided for luxury carpet &amp; rug storefront demonstration purposes.</p>` }
+      };
+      const entry = map[key] || map.faq;
+      document.getElementById("info-modal-title").textContent = entry.title;
+      document.getElementById("info-modal-body").innerHTML = entry.html;
+      openModal("info-modal");
+    }
+    function closeInfoModal() { closeModal("info-modal"); }
+
+    function openCartDrawer() { closeWishlistDrawer(); document.getElementById("cart-drawer")?.classList.add("is-open"); document.getElementById("global-backdrop")?.classList.add("is-open"); }
+    function closeCartDrawer() { document.getElementById("cart-drawer")?.classList.remove("is-open"); syncBackdrop(); }
+    function openWishlistDrawer() { closeCartDrawer(); document.getElementById("wishlist-drawer")?.classList.add("is-open"); document.getElementById("global-backdrop")?.classList.add("is-open"); }
+    function closeWishlistDrawer() { document.getElementById("wishlist-drawer")?.classList.remove("is-open"); syncBackdrop(); }
+    function openModal(id) { document.getElementById(id)?.classList.add("is-open"); document.getElementById("global-backdrop")?.classList.add("is-open"); }
+    function closeModal(id) { document.getElementById(id)?.classList.remove("is-open"); syncBackdrop(); }
+    function closeProductDetailModal() { closeModal("product-detail-modal"); }
+
+    function syncBackdrop() {
+      const openAny = document.querySelector(".slide-drawer.is-open, .center-modal.is-open");
+      if (!openAny) document.getElementById("global-backdrop")?.classList.remove("is-open");
+    }
+
+    function closeAllOverlays() {
+      closeCartDrawer(); closeWishlistDrawer(); closeSearchModal(); closeProductDetailModal(); closeCheckoutModal(); closeInfoModal();
+    }
+
+    function closeMobileMenu() {
+      document.getElementById("mobile-nav-panel")?.classList.add("hidden");
+      document.getElementById("mobile-menu-btn")?.setAttribute("aria-expanded", "false");
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-container");
+      if (!box) return;
+      const el = document.createElement("div");
+      el.className = "toast-item";
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 220ms ease"; setTimeout(() => el.remove(), 240); }, 2600);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function escapeAttr(s) {
+      return String(s || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const yr = document.getElementById("copyright-year");
+      if (yr) yr.textContent = String(new Date().getFullYear());
+
+      renderCategories();
+      renderProducts();
+      renderWhyChooseUs();
+      renderTestimonials();
+      updateCartUI();
+      updateWishlistUI();
+
+      document.getElementById("mobile-menu-btn")?.addEventListener("click", (e) => {
+        const hidden = document.getElementById("mobile-nav-panel")?.classList.toggle("hidden");
+        e.currentTarget.setAttribute("aria-expanded", String(!hidden));
+      });
+      document.getElementById("open-search-btn")?.addEventListener("click", openSearchModal);
+      document.getElementById("open-cart-btn")?.addEventListener("click", openCartDrawer);
+      document.getElementById("open-wishlist-btn")?.addEventListener("click", openWishlistDrawer);
+      document.getElementById("open-account-btn")?.addEventListener("click", () => openInfoModal("account"));
+      document.getElementById("global-backdrop")?.addEventListener("click", closeAllOverlays);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllOverlays(); });
+
+      document.getElementById("shop-search-input")?.addEventListener("input", (e) => { filterState.search = e.target.value; renderProducts(); });
+      document.getElementById("max-price-range")?.addEventListener("input", (e) => {
+        filterState.maxPrice = Number(e.target.value);
+        const lbl = document.getElementById("max-price-label");
+        if (lbl) lbl.textContent = `$${filterState.maxPrice.toLocaleString()}`;
+        renderProducts();
+      });
+      document.getElementById("sort-select")?.addEventListener("change", (e) => { filterState.sort = e.target.value; renderProducts(); });
+      document.getElementById("reset-filters-btn")?.addEventListener("click", resetAllFilters);
+
+      document.querySelectorAll(".rating-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterState.minRating = Number(btn.dataset.rating || 0);
+          document.querySelectorAll(".rating-filter-btn").forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? "rating-filter-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium bg-[#263D32] text-white transition"
+              : "rating-filter-btn w-full text-left px-3 py-2 rounded-xl text-sm font-medium bg-[#F8F5EF] hover:bg-[#DCE3D8]/60 text-[#252525] transition";
+          });
+          renderProducts();
+        });
+      });
+
+      document.getElementById("modal-search-input")?.addEventListener("input", (e) => renderSearchModalList(e.target.value));
+      document.querySelectorAll('input[name="co-payment"]').forEach((r) => {
+        r.addEventListener("change", (e) => {
+          document.getElementById("demo-card-fields")?.classList.toggle("hidden", e.target.value !== "Online Payment (Demo)");
+        });
+      });
+      document.getElementById("checkout-form")?.addEventListener("submit", handleCheckoutSubmit);
+
+      document.getElementById("newsletter-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("newsletter-email");
+        const fb = document.getElementById("newsletter-feedback");
+        const val = inp?.value.trim() || "";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          if (fb) { fb.className = "text-xs sm:text-sm mt-3 font-semibold text-[#B26240]"; fb.textContent = "Please enter a valid email address."; }
+          return;
+        }
+        if (fb) { fb.className = "text-xs sm:text-sm mt-3 font-semibold text-[#263D32]"; fb.textContent = `Subscribed (${val}) — demonstration confirmation.`; }
+        if (inp) inp.value = "";
+        showToast("Subscribed to FLUENTRA newsletter (demo).");
+      });
+
+      document.getElementById("contact-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("contact-name")?.value.trim() || "";
+        const email = document.getElementById("contact-email")?.value.trim() || "";
+        const msg = document.getElementById("contact-message")?.value.trim() || "";
+        const fb = document.getElementById("contact-feedback");
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !msg) {
+          if (fb) { fb.className = "text-xs sm:text-sm font-semibold text-[#C97855]"; fb.textContent = "Please complete name, valid email, and message."; }
+          return;
+        }
+        if (fb) { fb.className = "text-xs sm:text-sm font-semibold text-[#263D32]"; fb.textContent = "Message logged in demonstration preview."; }
+        e.target.reset();
+        showToast("Inquiry logged (demonstration).");
+      });
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll(".reveal-on-scroll").forEach((el) => io.observe(el));
+    });
+  </script>
+</body>
+</html>
